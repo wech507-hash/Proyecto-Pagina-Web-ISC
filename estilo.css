@@ -1,0 +1,890 @@
+html{
+    scroll-behavior: smooth;
+}
+body{
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    font-family: arial, helvetica;
+    background: #969696;
+}
+
+marquee{
+    z-index: 1000;
+    background: #595959;
+    top: 0;
+    position: fixed;
+    display: block;
+    margin: 0;
+    padding: 0;
+}
+
+/*Menu*/
+
+.menu{
+    margin: 0;
+    padding: 0;
+}
+.menu{
+    z-index: 1000;
+    width: 100%;
+    top: 18px;
+    position: fixed;
+    background: #595959;
+    display: flex;
+    justify-content: left;
+    align-items: center;
+    height: 100px;
+}
+
+.menu li a{
+    text-decoration: none;
+    color: #000000;
+    padding: 20px;
+    display: block;
+}
+
+.menu li{
+    position: relative;
+    display: inline-block;
+    text-align: center;
+}
+
+.menu li a:hover{
+    background: transparent;
+    color: #8afdaa;
+    text-decoration: underline;
+}
+
+img{
+    width: 150px;
+}
+
+.submenu{
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    list-style: none;
+    background: #dadada;
+    min-width: 150px;
+    z-index: 100;
+    text-align: left;
+    padding: 0px 0px;
+    border-radius: 10px;
+}
+
+.submenu1{
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    list-style: none;
+    background: #dadada;
+    min-width: 100px;
+    z-index: 100;
+    text-align: left;
+    padding: 0px 0px;
+    border-radius: 10px;
+}
+
+.cu{
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-right: 20px;
+}
+
+.cu img{
+    width: 50px;
+}
+
+.cu img:hover{
+    transform: translateY(-5px);
+}
+
+/*Animación de los dropdown*/
+
+@keyframes entrada{
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.menu li:hover .submenu{
+    display: block;
+    animation: entrada 0.3s ease;
+}
+
+.menu li:hover .submenu1{
+    display: block;
+    animation: entrada 0.3s ease;
+}
+
+/*Contenido de la pagina principal*/
+
+.portada{
+    margin-top: 118px;
+}
+
+.portada img{
+    width: 100%;
+    display: block;
+}
+
+p{
+    text-align: center;
+}
+
+/*Exitos del mes*/
+
+.vtop{
+    overflow: hidden;
+    width: 900px;
+    height: auto;
+    margin: 50px auto;
+}
+
+.vtop ul{
+    display: flex;
+    padding: 0;
+    width: 300%;
+    animation: slide 20s infinite ease-in-out;
+}
+
+.vtop li{
+    width: 100%;
+    list-style: none;
+    position: relative;
+}
+
+.tvtop{
+    position: absolute;
+    width: 100%;
+    text-align: center;
+    padding: 0;
+    bottom: 0;
+    left: 0;
+}
+
+.tvtop h2{
+    display: inline-block;
+    border-radius: 20px;
+    background-color: #00dc00;
+    border: 1px solid #00dc00;
+    font-size: 35px;
+    padding: 4px 8px;
+    margin-top: 35px;
+}
+
+.tvtop h2:hover{
+    background: #8afdaa;
+}
+
+.vtop img{
+    width: 100%;
+}
+
+.tvtop a{
+    text-decoration: none;
+    color: #000000;
+}
+
+.vpuntos{
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    margin-top: 1.25rem;
+}
+
+.vpunto{
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #ccc;
+}
+
+/*reglas de los puntos y su animación de los exitos del mes*/
+
+.vpunto.v1{
+    animation: vpunto11 20s infinite;
+}
+
+.vpunto.v2{
+    animation: vpunto22 20s infinite;
+}
+
+.vpunto.v3{
+    animation: vpunto33 20s infinite;
+}
+
+@keyframes vpunto11{
+    0%, 32% {background: #00dc00;}
+    33%, 100% {background: #ccc;}
+}
+
+@keyframes vpunto22{
+    0%, 32% {background: #ccc;}
+    33%, 65% {background: #00dc00;}
+    66%, 100% {background: #ccc;}
+}
+
+@keyframes vpunto33{
+    0%, 65% {background: #ccc;}
+    66%, 100% {background: #00dc00;}
+}
+
+/*Animación de la transición*/
+
+@keyframes slide {
+    0% {margin-left: 0;}
+    32% {margin-left: 0;}
+    33% {margin-left: -100%;}
+    65% {margin-left: -100%;}
+    66% {margin-left: -200%;}
+    100% {margin-left: -200%;} 
+}
+
+/*Comentarios de los clientes*/
+
+.ccliente{
+    width: 600px;
+    margin: 0 auto;
+    overflow: hidden;
+    padding: 1.5rem 0;
+}
+
+.gcclientes{
+    display: flex;
+    width: 500%;
+    animation: slide2 18s infinite ease-in-out;
+}
+
+.slide{
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    padding: 0 1rem;
+    box-sizing: border-box;
+}
+
+.clientes{
+    flex: 0 0 220px;
+    height: 260px;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #ccc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #e0e0e0;
+}
+
+.clientes img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.info{
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    justify-content: center;
+}
+
+.estrellas{
+    display: flex;
+    gap: 4px;
+}
+
+.estrella{
+    width: 16px;
+    height: 16px;
+    fill: currentColor;
+}
+
+.comentario{
+    font-size: 17px;
+    line-height: 1.7;
+    font-style: italic;
+}
+
+.cnombre{
+    font-size: 18px;
+    font-weight: 500;
+    margin: 0;
+}
+
+.puntos{
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    margin-top: 1.25rem;
+}
+
+.punto{
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #ccc;
+}
+
+/*reglas y animación de los puntos de los comentarios de los clientes*/
+
+.punto.a1{
+    animation: punto11 18s infinite;
+}
+
+.punto.a2{
+    animation: punto22 18s infinite;
+}
+
+.punto.a3{
+    animation: punto33 18s infinite;
+}
+
+.punto.a4{
+    animation: punto44 18s infinite;
+}
+
+.punto.a5{
+    animation: punto55 18s infinite;
+}
+
+@keyframes punto11{
+    0%, 19% {background: #00dc00;}
+    20%, 100% {background: #ccc;}
+}
+
+@keyframes punto22{
+    0%, 19% {background: #ccc;}
+    20%, 39% {background: #00dc00;}
+    40%, 100% {background: #ccc;}
+}
+
+@keyframes punto33{
+    0%, 39% {background: #ccc;}
+    40%, 59% {background: #00dc00;}
+    60%, 100% {background: #ccc;}
+}
+
+@keyframes punto44{
+    0%, 59% {background: #ccc;}
+    60%, 79% {background: #00dc00;}
+    80%, 100% {background: #ccc;}
+}
+
+@keyframes punto55{
+    0%, 79% {background: #ccc;}
+    80%, 100% {background: #00dc00;}
+}
+
+@keyframes slide2{
+    0% {margin-left: 0;}
+    19% {margin-left: 0;}
+    20% {margin-left: -100%;}
+    39% {margin-left: -100%;}
+    40% {margin-left: -200%;}
+    59% {margin-left: -200%;}
+    60% {margin-left: -300%;}
+    79% {margin-left: -300%;}
+    80% {margin-left: -400%;}
+    100% {margin-left: -400%;}
+}
+
+/*Proveedores*/
+
+.pr{
+    width: 600px;
+    margin: 0 auto;
+    overflow: hidden;
+    padding: 1.5rem 0;
+}
+
+.gpr{
+    display: flex;
+    width: 300%;
+    animation: slide3 20s infinite ease-in-out;
+}
+
+.slide1{
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    padding: 0 1rem;
+    box-sizing: border-box;
+}
+
+.ppr{
+    flex: 0 0 220px;
+    height: 260px;
+    border-radius: 12px;
+    overflow: hidden;
+    background: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ppr img{
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 3px;
+    box-sizing: border-box;
+}
+
+.info1{
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    justify-content: center;
+}
+
+.comentario1{
+    font-size: 17px;
+    line-height: 1.7;
+    font-style: italic;
+}
+
+.cnombre1{
+    font-size: 18px;
+    font-weight: 500;
+    margin: 0;
+}
+
+.puntos1{
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    margin-top: 1.25rem;
+}
+
+.punto1{
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #ccc;
+}
+
+/*reglas y animación de los puntos de los comentarios de los clientes*/
+
+.punto1.a11{
+    animation: punto111 20s infinite;
+}
+
+.punto1.a21{
+    animation: punto222 20s infinite;
+}
+
+.punto1.a31{
+    animation: punto333 20s infinite;
+}
+
+
+@keyframes punto111{
+    0%, 32% {background: #00dc00;}
+    33%, 100% {background: #ccc;}
+}
+
+@keyframes punto222{
+    0%, 32% {background: #ccc;}
+    33%, 65% {background: #00dc00;}
+    66%, 100% {background: #ccc;}
+}
+
+@keyframes punto333{
+    0%, 65% {background: #ccc;}
+    66%, 100% {background: #00dc00;}
+}
+
+@keyframes slide3{
+    0% {margin-left: 0;}
+    32% {margin-left: 0;}
+    33% {margin-left: -100%;}
+    65% {margin-left: -100%;}
+    66% {margin-left: -200%;}
+    100% {margin-left: -200%;}
+}
+
+/*Pie de pagina (para todos)*/
+
+.pie{
+    display: flex;
+    flex-direction: column;
+    margin-top: auto;
+    position: static;
+    background: #595959;
+    text-align: center;
+    padding: 15px;
+    font-size: 14px;
+    width: 100%;
+    gap: 5px;
+}
+
+.rsumg{
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    gap: 5px;
+}
+
+.rs img{
+    width: 40px;
+}
+
+.rs:hover{
+    transform: translateY(-5px);
+}
+
+/*Pagina de los videojuegos de play station*/
+
+.ps{
+    margin-top: 120px;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 250px;
+    padding: 100px;
+    justify-content: center;
+}
+
+.ps img{
+    width: 100%;
+    max-width: 150px;
+}
+
+.ps p{
+    text-align: center;
+    font-size: 15px;
+}
+
+.ps div{
+    flex: 0 0 150px;
+    max-width: 150px;
+    text-align: center;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    padding: 10px;
+    box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.15);
+    background-color: #ccc;
+}
+
+.ps a{
+    text-decoration: none;
+    color: #000000;
+}
+
+.ps div:hover{
+    background: transparent;
+    color: #8afdaa;
+    text-decoration: underline;
+    box-shadow: 4px 4px 14px rgba(0, 0, 0, 0.3);
+    transform: translate(-4px);
+    transition: all 0.3 ease;
+}
+
+/*Pagina de los videojuegos de Xbox*/
+
+.xb{
+    margin-top: 120px;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 250px;
+    padding: 100px;
+    justify-content: center;
+}
+
+.xb img{
+    width: 100%;
+    max-width: 150px;
+}
+
+.xb p{
+    text-align: center;
+    font-size: 15px;
+}
+
+.xb div{
+    flex: 0 0 150px;
+    max-width: 150px;
+    text-align: center;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    padding: 10px;
+    box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.15);
+    background-color: #ccc;
+}
+
+.xb a{
+    text-decoration: none;
+    color: #000000;
+}
+
+.xb div:hover{
+    background: transparent;
+    color: #8afdaa;
+    text-decoration: underline;
+    box-shadow: 4px 4px 14px rgba(0, 0, 0, 0.3);
+    transform: translate(-4px);
+    transition: all 0.3 ease;
+}
+
+/*Pagina de los videojuegos de Nintendo*/
+
+.ni{
+    margin-top: 120px;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 250px;
+    padding: 100px;
+    justify-content: center;
+}
+
+.ni img{
+    width: 100%;
+    max-width: 150px;
+}
+
+.ni p{
+    text-align: center;
+    font-size: 15px;
+}
+
+.ni div{
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    padding: 10px;
+    box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.15);
+    background-color: #ccc;
+    flex: 0 0 150px;
+    max-width: 150px;
+    text-align: center;
+}
+
+.ni a{
+    text-decoration: none;
+    color: #000000;
+}
+
+.ni div:hover{
+    background: transparent;
+    color: #8afdaa;
+    text-decoration: underline;
+    box-shadow: 4px 4px 14px rgba(0, 0, 0, 0.3);
+    transform: translate(-4px);
+    transition: all 0.3 ease;
+}
+
+/*Paginas de detalle de producto*/
+
+.pproducto{
+    max-width: 1100px;
+    margin: 200px auto 80px;
+    padding: 0 24px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: start;
+}
+
+.pimagen{
+    position: relative;
+}
+
+.pimagen img{
+    width: 100%;
+    border-radius: 4px;
+    display: block;
+    object-fit: cover;
+    aspect-ratio: 3/4;
+    background: #1c1c26;
+}
+
+.pinfo{
+    padding-top: 8px;
+}
+
+.pplataforma{
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #00dc00;
+    margin-bottom: 14px;
+}
+
+.pnombre{
+    font-size: 35px;
+    color: #000000;
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+}
+
+.pdivision{
+    width: 48px;
+    height: 3px;
+    background: #969696;
+    border-radius: 2px;
+    margin: 18px 0 24px;
+}
+
+.pdtitulo{
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #888;
+    margin-bottom: 10px;
+}
+
+.pdescripcion{
+    font-size: 15px;
+    margin-bottom: 36px;
+}
+
+.pbcarrito{
+    display: block;
+    margin: 0 auto;
+    align-items: center;
+    gap: 10px;
+    background: #00dc00;
+    font-size: 17px;
+    letter-spacing: 2px;
+    padding: 16px 36px;
+    border: none;
+    border-radius: 16px;
+    cursor: default;
+    transition: transform .15s ease, box-shadow .15s ease;
+}
+
+.pbcarrito:hover{
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+.pbvolver{
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #00dc00;
+    font-size: 12px;
+    text-transform: uppercase;
+    text-decoration: none;
+    margin-bottom: 40px;
+    letter-spacing: 3px;
+    transition: color .2s;
+}
+
+.pbvolver:hover{
+    color: chartreuse;
+}
+
+/*Pagina de la misión y la visión*/
+
+.myv{
+    border-radius: 16px;
+    margin: 40px auto;
+    align-items: center;
+    padding: 10px 25px;
+    max-width: 500px;
+    box-shadow: 2px 2px 2px rgba(0, 0, 0, 0.15);
+    border: 1px solid #ccc;
+    background: #ccc;
+    text-align: center;
+    font-size: 15px;
+    margin-top: 150px;
+}
+
+/*Pagina de Contactos*/
+
+.gcontactos{
+    display: flex;
+    margin: 0 auto;
+}
+
+.ctarjetas{
+    display: flex;
+    gap: 20px;
+}
+
+.ctarjeta{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    border: 1px solid #ccc;
+    background: #ccc;
+    border-radius: 16px;
+    box-shadow: 2px 2px 2px rgba(0, 0, 0, 0.15);
+    padding: 15px;
+}
+
+.ctarjeta p{
+    text-align: left;
+    line-height: 1.5;
+}
+
+.cinfo{
+    border: 1px solid #00dc00;
+    background: #00dc00;
+    border-radius: 16px;
+    padding: 5px 5px;
+}
+
+.cinfo img{
+    width: 35px;
+}
+
+.cinfo:hover{
+    background: #8afdaa;
+    color: #000000;
+    transform: translateY(-4px);
+}
+
+.tcontactos{
+    font-size: 30px;
+}
+
+/*Pagina conocenos*/
+
+.fundador{
+    width: 600px;
+    margin: 50px auto;
+}
+
+.cacerca{
+    border-radius: 16px;
+    margin: 40px auto;
+    padding: 10px 25px;
+    max-width: 800px;
+    box-shadow: 2px 2px 2px rgba(0, 0, 0, 0.15);
+    border: 1px solid #ccc;
+    background: #ccc;
+    text-align: left;
+    font-size: 15px;
+    margin-top: 50px;
+}
+
+.cacerca p{
+    text-align: left;
+}
+
+.cacerca h1{
+    text-align: center;
+}
